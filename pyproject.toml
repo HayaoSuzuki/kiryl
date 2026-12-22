@@ -5,6 +5,7 @@ requires-python = ">=3.14"
 dependencies = []
 
 [tool.uv]
+exclude-newer = "3 days"
 package = false
 
 [dependency-groups]
