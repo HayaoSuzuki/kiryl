@@ -61,6 +61,21 @@ uvx --from actionlint-py==1.7.12.25 --with shellcheck-py==0.11.0.1 actionlint
 uvx zizmor==1.30.1 --no-online-audits --min-severity low .github/workflows
 ```
 
+## Dependency updates
+
+Use the repository updater to apply the [three-day waiting period](knowledge/project-baseline.md)
+to all Cargo and uv lockfiles. Install the additional Cargo toolchain once.
+Cargo 1.99.1 ignores the publish-age setting on stable, so a plain
+`cargo update` with the build toolchain bypasses the waiting period.
+
+```sh
+rustup toolchain install 1.100.1 --profile minimal
+./tools/update-dependencies.sh
+```
+
+Review the lockfile diffs and run the local checks with the pinned build
+toolchain. The updater respects existing version constraints.
+
 For dependency checks:
 
 ```sh
